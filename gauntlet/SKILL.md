@@ -8,7 +8,7 @@ description: >-
 
 # Gauntlet
 
-Validate patches without becoming the patch author. Treat automated checks as the mechanical baseline, then use the human to establish behavioral confidence where direct observation is more valuable.
+Validate patches without becoming the patch author. Treat automated checks as the mechanical baseline. For behavioral confidence, drive the browser yourself where you can and capture the result for the user to confirm; reserve hands-on human testing for what only a person can observe.
 
 Maintain repository-root `artifacts/review.md` as the review source of truth by default. Read [references/review-template.md](references/review-template.md) before creating or restructuring the record. Later mentions of `review.md` mean this resolved path.
 
@@ -25,14 +25,15 @@ For an HTML Gauntlet report, complete the applicable validation path and use `/h
 ## Non-negotiable boundaries
 
 - Remain read-only with respect to the patch and committed project files. Never fix, refactor, format, rewrite, stage, commit, or otherwise modify the reviewed code.
-- Permit writing only to the resolved review record, the narrow local exclusion update described above, and the local communication artifact selected above. Treat caches or test artifacts produced incidentally by normal checks as tooling side effects, not review output.
+- Permit writing only to the resolved review record, the narrow local exclusion update described above, capture files under `artifacts/gauntlet/`, and the local communication artifact selected above. Treat caches or test artifacts produced incidentally by normal checks as tooling side effects, not review output.
 - Never run auto-fix or write-mode formatting commands. Prefer check-only forms.
 - Never install, upgrade, or change dependencies, lockfiles, migrations, generated code, or environment configuration without explicit user intent outside this review workflow.
 - An explicitly requested video permits isolated renderer setup outside the worktree under `/video-communication`; it does not permit changing the application's environment or dependencies.
 - Never change branches automatically. If the current worktree does not represent the requested branch/PR, explain the mismatch and ask the user to switch to the intended target.
 - Do not treat passing tests as proof that the feature is correct.
 - Do not manufacture concerns. Tie every requested manual test to a changed behavior, credible regression surface, model limitation, or meaningful risk.
-- Never claim to have manually validated behavior that only the human observed.
+- Never claim to have manually validated behavior that only the human observed, and never mark an agent-run test as human-confirmed before the user confirms its capture.
+- Drive only local or dev targets in a tab you opened. Do not use real accounts, payments, or messages to other people without explicit confirmation.
 
 ## Inputs and target resolution
 
@@ -133,16 +134,17 @@ Translate the changed behavior into a small, risk-based testing map before grill
    - external integrations where mocks do not establish real behavior
    - persisted state, restart/reload behavior, and real environment configuration
    - workflows whose correctness depends on what a user actually sees or understands
-5. Add the initial validation map and a Mermaid coverage/flow diagram to `review.md` when a diagram improves comprehension.
-6. For every proposed manual test, be able to answer: **Why does this test follow from this patch?** Remove tests that do not have a concrete answer.
+5. Label each manual test **Agent-run** (a browser can perform and show it: clicks, typing, layout, reloads, keyboard paths) or **Human-run** (needs hardware, audio, real assistive technology, or a judgment of feel). Keep at least one Human-run test in a standard or elevated review that has a user-facing flow, so someone exercises it hands-on.
+6. Add the initial validation map and a Mermaid coverage/flow diagram to `review.md` when a diagram improves comprehension.
+7. For every proposed manual test, be able to answer: **Why does this test follow from this patch?** Remove tests that do not have a concrete answer.
 
 Do not dump a generic QA checklist. Build the plan from the actual diff.
 
-### Phase 3: Interactive human validation
+### Phase 3: Interactive validation
 
-Guide the human through the planned validation one coherent area at a time.
+Run Agent-run tests first, following [references/browser-capture.md](references/browser-capture.md): record one clip per test, make a cropped still with a callout, and ask the user to confirm the result. Then guide the human through Human-run tests one coherent area at a time.
 
-For each validation item:
+For each Human-run item:
 
 1. Explain why the test matters in relation to the patch.
 2. Give concrete steps the user can perform.
@@ -176,12 +178,13 @@ Use Markdown structure aggressively for readability: concise headings, tables, c
 
 ## Evidence and confidence
 
-Keep four concepts separate:
+Keep five concepts separate:
 
 1. **Automated evidence**: commands the agent actually ran and their results.
-2. **Human evidence**: observations, screenshots, pasted output, or other results reported by the user.
-3. **Unverified areas**: behaviors neither side has established.
-4. **Assessment**: a scoped conclusion based only on the evidence above.
+2. **Agent-observed evidence**: clips and stills of tests the agent drove, with the user's confirmation or objection.
+3. **Human evidence**: observations, screenshots, pasted output, or other results reported by the user.
+4. **Unverified areas**: behaviors neither side has established.
+5. **Assessment**: a scoped conclusion based only on the evidence above.
 
 Do not turn confidence into a numeric score unless the user asks. Prefer statements such as "mechanically clean, core behavior manually exercised, browser-specific behavior still unverified."
 
@@ -195,7 +198,7 @@ Ensure `review.md` contains:
 - review-depth decision and rationale
 - automated checks and exact outcomes
 - validation map
-- human validation steps and observed results
+- agent-run captures with the user's confirmation, and human-run steps with observed results
 - evidence notes where useful
 - unresolved or blocked areas
 - a final scoped assessment

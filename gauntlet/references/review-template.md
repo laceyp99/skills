@@ -42,9 +42,9 @@ Record failures or blocked checks. Use `None` when there are none.
 
 ## Validation Map
 
-| Changed behavior | Automated evidence | Human validation needed | Status |
-| --- | --- | --- | --- |
-| ... | ... | ... | Pending |
+| Changed behavior | Automated evidence | Manual test | Runner | Status |
+| --- | --- | --- | --- | --- |
+| ... | ... | ... | Agent / Human | Pending |
 
 ```mermaid
 flowchart LR
@@ -66,6 +66,8 @@ flowchart LR
 
 Tie the test directly to the patch or a credible regression surface.
 
+**Runner:** Agent | Human
+
 **Steps**
 
 1. ...
@@ -78,11 +80,11 @@ Describe what the human should observe and understand.
 
 **Observed**
 
-Record the user's actual result. Do not replace this with the expected result.
+Record the actual result: the user's observation, or for an Agent-run test, what the capture shows and whether the user confirmed it. Do not replace this with the expected result.
 
 **Evidence**
 
-Record relevant pasted output, screenshot description/reference, environment/device detail, or `User observation only` when stronger evidence was unnecessary.
+Record the clip and still paths for Agent-run tests, or relevant pasted output, screenshot description/reference, environment/device detail, or `User observation only` when stronger evidence was unnecessary.
 
 **Status:** Pending | Passed | Failed | Blocked
 
@@ -95,7 +97,8 @@ Add only when needed.
 ```mermaid
 flowchart TD
     A[Patch scope] --> B[Mechanically checked]
-    A --> C[Human validated]
+    A --> C[Agent-captured, user confirmed]
+    A --> E[Human validated]
     A --> D[Still unverified]
 ```
 

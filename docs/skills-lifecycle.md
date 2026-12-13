@@ -1,18 +1,15 @@
 # Skills Lifecycle
 
-The workflow is intentionally flexible. `/grill-me` and `/blueprint` are optional, while `/assembly` is the implementation handoff. Review and validation can happen before or alongside `/babysit`, depending on whether the work is being done step by step or autonomously.
+The workflow is intentionally flexible. `/grill-me` is optional, while `/assembly` is the implementation handoff. Review and validation can happen before or alongside `/babysit`, depending on whether the work is being done step by step or autonomously.
 
 ```mermaid
 flowchart TD
     START([Task arrives]) --> NARROW{Does the direction<br/>need more narrowing?}
 
     NARROW -- Yes --> GRILL["/grill-me<br/>Resolve key decisions"]
-    GRILL --> PLAN_DECISION
+    GRILL --> ASSEMBLY
 
-    NARROW -- No --> PLAN_DECISION{Does the task need<br/>a written plan?}
-    PLAN_DECISION -- Yes --> BLUEPRINT["/blueprint<br/>Create executable plan"]
-    PLAN_DECISION -- No --> ASSEMBLY["/assembly<br/>Implement in controlled units"]
-    BLUEPRINT --> ASSEMBLY
+    NARROW -- No --> ASSEMBLY["/assembly<br/>Implement in controlled units"]
 
     ASSEMBLY --> MODE{Execution mode}
     MODE -- Autopilot --> AUTO_VALIDATION[Automated validation<br/>and review as configured]

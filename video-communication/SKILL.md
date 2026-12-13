@@ -38,7 +38,7 @@ Read [references/runtime.md](references/runtime.md) for setup, file formats, tim
 
 - Run `scripts/inspect_video.py`. Review frames from every scene and important transitions for clipping, overlaps, lingering objects, and confusing motion.
 - Listen when an audio-capable tool is available. Otherwise disclose that pronunciation, tone, and synchronization were not checked by listening. Mechanical checks do not establish factual or visual correctness.
-- Present the MP4 as the primary deliverable with a link to its working directory and a brief validation summary. Keep canonical plans, review records, and quizzes intact.
+- Present the MP4 as the primary deliverable with a link to its working directory and a brief validation summary. Keep canonical plans and review records intact.
 - Read [references/delivery.md](references/delivery.md) only for requested branch or remote delivery. Git operations and publication belong to a separately authorized workflow.
 
 ## Stop conditions

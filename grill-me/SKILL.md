@@ -3,7 +3,7 @@ name: grill-me
 description: >-
   Use when the user asks to solidify a plan, architecture, or technical design through interactive decision making.
   Trigger phrases include "grill me", "narrow this down", and "help me think this through".
-  Do not use for writing the resulting plan (blueprint).
+  Do not use for implementing the resulting decisions (assembly).
 ---
 
 # Grill Me
@@ -108,7 +108,7 @@ Risks and checks:
 - {{risk_or_check}}
 
 Recommended next step:
-- Use `/blueprint`, `/assembly`, or another explicitly named next skill.
+- Use `/assembly` or another explicitly named next skill.
 ```
 
 If an existing `plan.md` or plan artifact exists and the user makes a decision that updates it, update only the sections affected by the grilling session. Preserve the artifact's existing structure, task IDs, and unrelated content.

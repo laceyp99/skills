@@ -23,7 +23,7 @@ Use the Findings format below and the user's specified medium or established ses
 
 | Format | Use when | Read |
 |---|---|---|
-| Local record and quiz | A local review has findings that may need implementation work | `references/output-formats/local-file.md` |
+| Local record | A local review has findings that may need implementation work | `references/output-formats/local-file.md` |
 | PR comments | The user explicitly asks to comment on the PR | `references/output-formats/pr-comments.md` |
 | HTML report | The user requests HTML or session instructions select it | `references/output-formats/html.md` |
 | Video report | The user requests a video | `references/output-formats/video.md` |
@@ -204,8 +204,6 @@ Lead with findings using the Findings format above, unless a loaded format file 
 - Whether existing PR comments/threads and CI were checked.
 - Review limits, such as unavailable `gh`, inaccessible CI, ambiguous base, or partial diff scope.
 
-Include one explicit next action before any automatic quiz: return to `/assembly` for a concrete implementation finding, investigate further for an unclear problem or consequential unresolved question, or proceed toward completion when no actionable findings remain and the limits permit it.
+Include one explicit next action: return to `/assembly` for a concrete implementation finding, investigate further for an unclear problem or consequential unresolved question, or proceed toward completion when no actionable findings remain and the limits permit it.
 
 If no findings are found, say "No actionable findings within this scope" and provide the same coverage and limits. Passing tests and an absence of findings do not prove correctness.
-
-For local and HTML findings reports, append the automatic checkpoint quiz after the complete review, including evidence, unresolved concerns, coverage, and next action. The quiz supplements that content; follow the applicable output reference.

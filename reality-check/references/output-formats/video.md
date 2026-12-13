@@ -6,4 +6,4 @@ A short evidence recording supporting an individual finding does not require a f
 
 Keep actionable findings in `review-findings.md` or the authorized GitHub review. The video package stays outside the worktree by default; it does not authorize code changes or additional publication.
 
-For a video-only report, keep the actionable findings and checkpoint quiz in local untracked `review-findings.md` (see `local-file.md`) and link it beside the MP4; use the ordinary chat closeout format with the video link.
+For a video-only report, keep the actionable findings in local untracked `review-findings.md` (see `local-file.md`) and link it beside the MP4; use the ordinary chat closeout format with the video link.

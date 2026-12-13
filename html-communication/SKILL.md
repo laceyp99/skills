@@ -20,8 +20,6 @@ Save reports as portable UTF-8 files under repository-root `artifacts/reports/` 
 
 Keep artifacts ignored and untracked; if needed, append `/artifacts/` to the local exclude file located by `git rev-parse --git-path info/exclude`. Before writing, check whether Git tracks the target; if unexpectedly tracked, warn the user and leave its tracking state unchanged. Never stage or commit reports automatically. Keep one HTML content value for the file and tool calls; regenerate it only to fix a problem. Keep file styling portable while honoring T3's inline layout guidance.
 
-This is a communication artifact, not a coding plan artifact. If the user wants an executable project plan, implementation plan, or engineering handoff, use the `/blueprint` skill instead.
-
 ## Inline visuals in chat
 
 Reach for a brief inline visual when the reply would otherwise be a wall of text the user will skim. Good fits: request or data flow, before vs after, 3+ option tradeoffs, what changed across files, test or benchmark results.
@@ -31,15 +29,9 @@ Reach for a brief inline visual when the reply would otherwise be a wall of text
 - Let the visual replace the prose it covers. Chat text adds only what the visual leaves out, such as a decision you need from the user.
 - Keep it light: no saved file, no controls, one `html_preview` then `html_render` pass. Save to `artifacts/reports/` only for full reports.
 
-## Quiz Report Mode
-
-When invoked by `/checkpoint-quiz`, add an interactive section using its supplied quiz contract and the host's placement and question sources. [Checkpoint Quiz](../checkpoint-quiz/SKILL.md) owns question count, types, answer semantics, and reflective behavior; read it only if that contract is not already in context.
-
-Reveal the contract's feedback after selection, using accessible controls and a readable feedback region. Keep selections ephemeral within the page, with no persistence or transmission.
-
 ## Checks and delivery
 
-- Default to one rendered inspection: use `html_preview` before `html_render` for T3 inline delivery, or an available browser for file-only delivery. Inspect the layout and available console errors at a width suited to the content. Exercise meaningful controls, including navigation and quiz feedback, when present. Small in-page assertions can check control logic; they do not establish keyboard usability.
+- Default to one rendered inspection: use `html_preview` before `html_render` for T3 inline delivery, or an available browser for file-only delivery. Inspect the layout and available console errors at a width suited to the content. Exercise meaningful controls, such as navigation, when present. Small in-page assertions can check control logic; they do not establish keyboard usability.
 - Add checks for complex interactions, explicit accessibility requirements, or observed problems. Use another viewport or preview for a concrete layout or state concern, and recheck behavior affected by a fix. Do not repeat successful checks without a specific coverage gap.
 - Use required repository checks. Separate HTML parsing, encoding, and JavaScript syntax checks are not routine prerequisites when the rendered inspection already covers the relevant behavior; use them to diagnose failures or cover a named gap. Keep visual and interaction evidence distinct.
 - Pass the same current HTML value to preview and render without printing the document between calls. Both tools require the full HTML input; reuse does not remove that transmission. Forward screenshots as images and summarize dimensions, console diagnostics, and check results. Do not stringify whole results containing encoded images. Do not assume undocumented path inputs, attachment handles, or screenshot-suppression options exist.

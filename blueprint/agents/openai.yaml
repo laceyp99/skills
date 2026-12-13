@@ -1,6 +1,0 @@
-interface:
-  display_name: "Blueprint"
-  short_description: "Create visual plan for human review and code-agent execution"
-
-policy:
-  allow_implicit_invocation: true

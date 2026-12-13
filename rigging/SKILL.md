@@ -76,7 +76,7 @@ For each candidate, show the supporting episodes, rationale, target location, dr
 | Fragile or deterministic operation | Supporting script or existing tool |
 | Tool availability, loading, or connections | Runtime configuration |
 
-Use [blueprint](../blueprint/SKILL.md) for a requested executable plan. Do not duplicate their workflows. Prepare a focused issue only when requested.
+Do not duplicate existing skill workflows. Prepare a focused issue only when requested.
 
 ## Completion and boundaries
 

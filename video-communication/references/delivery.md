@@ -8,7 +8,7 @@ The handoff needs the audience, canonical evidence or its path, desired explanat
 
 For a review, explain confirmed findings with severity and limits. For a plan, say that the behavior is proposed. For a PR walkthrough, tie the story to the inspected change and show one representative before/after or failure scenario. The video does not replace code evidence or executable planning tasks.
 
-Keep existing quizzes in the canonical Markdown or HTML artifact. An MP4 cannot capture interactive decisions; do not invent quiz answers or turn a reflective checkpoint into a narration claim. A video may accompany an HTML report when both are requested.
+An MP4 cannot capture interactive decisions; do not invent the user's answers in narration. A video may accompany an HTML report when both are requested.
 
 ## Branch and PR boundaries
 

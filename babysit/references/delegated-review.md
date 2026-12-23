@@ -5,7 +5,7 @@ return to this thread for triage in step 5.
 
 ## Reviewer model
 
-Default to Claude `claude-opus-5-5` at `high` effort. A provider, model, or
+Default to Claude `claude-opus-5-6` at `high` effort. A provider, model, or
 effort named by the user or applicable `AGENTS.md`/`CLAUDE.md` instructions
 overrides the default, including reviewers on other harnesses such as Codex or
 Pi.
@@ -25,7 +25,7 @@ Use the first available option that supports the chosen reviewer:
      "mode": "async",
      "target": {
        "providerInstanceId": "claudeAgent",
-       "model": "claude-opus-5-5",
+       "model": "claude-opus-5-6",
        "options": { "effort": "high" }
      }
    }
@@ -80,7 +80,11 @@ Record the failed attempt, cleanup outcome, and fallback outcome in the handoff.
 
 ## Brief
 
-Pass only this brief, never the conversation history:
+Use this brief with the current commit IDs each round. For round two, append
+the first round's findings, fixes, rejection reasons, and open decisions.
+Ask the fresh reviewer to review the entire PR from base to updated head,
+verify the fixes, and look for regressions they introduced. Omit conversation
+history.
 
 ```markdown
 Review PR #<number> in <owner/repo> as a read-only reviewer.

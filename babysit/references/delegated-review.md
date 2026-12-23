@@ -62,7 +62,7 @@ If cleanup cannot be confirmed, stop, report the unresolved task, and disregard
 its later results; do not launch a replacement into the shared worktree.
 
 After an explicit quota or session-limit failure and confirmed cleanup, make
-one fallback attempt with Codex `gpt-6.1-sol` at `medium` reasoning effort,
+one fallback attempt with Codex `gpt-6.3-astra` at `medium` reasoning effort,
 unless the user explicitly prohibited fallback. Discover a supporting provider
 and options through the available catalog; for T3 use `delegate_task` with
 `target.options: { "reasoningEffort": "medium" }`. Verify the returned selection.
@@ -82,9 +82,9 @@ Record the failed attempt, cleanup outcome, and fallback outcome in the handoff.
 
 Use this brief with the current commit IDs each round. For round two, append
 the first round's findings, fixes, rejection reasons, and open decisions.
-Ask the fresh reviewer to review the entire PR from base to updated head,
-verify the fixes, and look for regressions they introduced. Omit conversation
-history.
+Ask the fresh reviewer to inspect the entire PR from base to updated head
+for regressions the first review may have missed. Also verify the fixes and
+check for regressions they introduced. Omit conversation history.
 
 ```markdown
 Review PR #<number> in <owner/repo> as a read-only reviewer.

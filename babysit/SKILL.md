@@ -27,9 +27,8 @@ Stop and report the exact state instead of guessing when:
   repository or writable push target is ambiguous.
 - A failure is unclear, unrelated to the change, or would require changing CI,
   environment policy, or an unrelated test.
-- The one corrective push has been made. Watch its CI, then hand the resulting
-  head to the user without another review or repair cycle; offer the delegated
-  review for that head instead.
+- Two corrective pushes have been made. Watch the final checks and hand back
+  the result without further repairs.
 - A planning or review artifact (`plan.md`, `decisions.md`, `review.md`,
   `review-findings.md`, or similar) would enter the outgoing diff. Never stage,
   commit, or publish these artifacts.
@@ -138,7 +137,7 @@ unrelated infrastructure.
 
 ### 5. Delegated review
 
-Run the delegated review once per run, and only when step 3 pushed new commits.
+Run at most two review rounds. Start round one only when step 3 pushed new commits.
 When step 3 pushed nothing, skip it and offer it in the handoff.
 
 Start the reviewer only after every expected check has passed, been repaired
@@ -167,7 +166,7 @@ post a PR comment.
 If no correction is needed, finish once the checks have settled and the review
 is triaged.
 
-### 6. One corrective push
+### 6. Corrective push and follow-up review
 
 For local check repairs and findings triaged as Fix:
 
@@ -178,10 +177,12 @@ For local check repairs and findings triaged as Fix:
    repairs explicitly to the PR head branch, verify the remote and PR heads,
    and post the review summary comment from
    [references/pr-writing.md](references/pr-writing.md).
-5. Watch the new head's CI as in step 4; an active T3 watch already covers
-   it. Report its final check results, including failures or
-   unavailable checks. Do not run another review or make another corrective
-   push. Return the PR to the user for human review.
+5. Watch the new head's CI as in step 4, reusing any active watch. If checks fail or are
+   unavailable, report them and stop without further repairs.
+6. If the first corrective push fixed a confirmed round-one finding and CI
+   passed, repeat **Delegated review** with a fresh reviewer for the entire PR.
+   Apply the same triage and correction rules to round two. After a CI-only
+   push or a round-two push, hand back the PR without further review.
 
 Never push a PR correction directly to the repository's default branch unless
 that branch is explicitly the PR head.
@@ -191,12 +192,11 @@ that branch is explicitly the PR head.
 Report the PR URL, final head SHA, check results and the SHA they cover,
 the delegated review outcome (including unavailable, failed, or timed out),
 each finding with its verdict and reason, Needs user decision items with a
-recommendation, the review summary comment URL when posted, corrective
-commit(s) or none, and local validation gaps. After a corrective push,
-distinguish the new head's CI results from the review of the previous head and
-say that the new head awaits human review.
+recommendation, review summary comment URLs when posted, corrective
+commit(s) or none, and local validation gaps. Identify the commit reviewed in
+each round and flag any changes since the last completed review.
 
-When the head changed after the review, or step 3 pushed nothing, offer to run
+When step 3 pushed nothing, offer to run
 the delegated reviewer on the current head once its checks pass. When the user
 settles a Needs user decision item, make the fix yourself or through worker
 subagents, then publish it as an update to the existing PR.

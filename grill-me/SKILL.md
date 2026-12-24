@@ -59,7 +59,7 @@ Each question in a batch must be independently answerable with no dependencies o
 4. Provide a recommended answer and a short reason.
 5. After the user answers, update the decision tree and ask the next highest-leverage question.
 
-In batch mode, after the user answers a round, present the next batch first with the numbered question headings, then open with a single italicized recap line of the decisions just confirmed. Omit the recap if nothing was confirmed.
+In batch mode, after the user answers a round, open with a single italicized recap line of the decisions just confirmed, then present the next batch under the numbered question headings. Omit the recap if nothing was confirmed.
 
 ## What To Probe
 
@@ -83,7 +83,7 @@ When the plan is clear enough to act on, stop grilling and summarize:
 
 If an existing `plan.md` is being updated, state which decisions were applied and which sections or task IDs were affected.
 
-If no plan artifact exists, create `artifacts/decisions.md` by default with this compact structure:
+If no plan artifact exists and the grilling result will be used later, create `artifacts/decisions.md` with this compact structure:
 
 ```markdown
 # Grilling Decisions

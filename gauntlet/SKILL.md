@@ -174,7 +174,7 @@ Use `Pending`, `Passed`, `Failed`, or `Blocked` consistently for manual test sta
 - If the user's remembered progress is ahead of the last documented checkpoint, return to the last documented step and repeat the undocumented validation rather than retroactively marking it complete.
 - Validation evidence belongs to the target identified in `Review Target`. If review resumes after another change alters the reviewed scope, refresh the validation map and revalidate the affected paths rather than reusing evidence that no longer covers the current behavior.
 
-Use Markdown structure aggressively for readability: concise headings, tables, checklists where useful, callouts through bold text, and Mermaid code blocks for flows or coverage maps when they make the review easier to interpret or act on. Avoid decorative diagrams.
+Use headings, tables, checklists, bold callouts, and Mermaid flows or coverage maps where they make the review easier to interpret or act on.
 
 ## Evidence and confidence
 

@@ -60,6 +60,10 @@ Prefer sequential delegation for context management. Use concurrent workers only
 
 If an appropriate worker role or delegation mechanism is unavailable, implement the unit directly and report the limitation when it prevents safe completion. Do not split a tightly coupled unit merely to use delegation.
 
+## Agent decisions
+
+While implementing, keep a running list in the conversation of taste and design decisions the user did not specify and might have made differently, with the other options you considered. Include those reported by workers.
+
 ## Docs and UI text
 
 Keep docs and UI text scoped to the change. Edit only the docs, copy, and table rows this change makes wrong. Describe current behavior for current users; skip migration, legacy, and edge-case asides unless the plan asks.
@@ -74,7 +78,7 @@ For the selected unit:
 2. Make the source, test, and documentation changes that satisfy the unit.
 3. Run relevant validation, discovering repo scripts first.
 4. Leave code changes unstaged by default so the user can inspect and selectively stage them.
-5. Report changed files, validation results, remaining risks, and a suggested conventional commit message.
+5. Report changed files, validation results, agent decisions, remaining risks, and a suggested conventional commit message.
 6. Stop and wait for the user before starting the next unit.
 
 If plan status/date updates are made, keep them separate from source changes and explicitly mention that they should remain uncommitted unless the user wants otherwise.
@@ -134,6 +138,7 @@ End with a concise status report:
 - Commits made, if any.
 - Files changed.
 - Validation commands run and whether they passed.
+- Agent decisions and the options considered for each, or "none".
 - Planning artifacts or other files intentionally left uncommitted.
 - PR URL and base/head branches, when autopilot delivery succeeds.
 - Remaining risks, blockers, or manual checks.

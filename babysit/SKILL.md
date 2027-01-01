@@ -194,7 +194,9 @@ the delegated review outcome (including unavailable, failed, or timed out),
 each finding with its verdict and reason, Needs user decision items with a
 recommendation, review summary comment URLs when posted, corrective
 commit(s) or none, and local validation gaps. Identify the commit reviewed in
-each round and flag any changes since the last completed review.
+each round and flag any changes since the last completed review. List the
+agent decisions carried over from `assembly` and any Technical choice settled
+during fixes, with the options considered for each.
 
 When step 3 pushed nothing, offer to run
 the delegated reviewer on the current head once its checks pass. When the user

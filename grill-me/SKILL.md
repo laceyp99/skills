@@ -8,7 +8,7 @@ description: >-
 
 # Grill Me
 
-Use this skill to pressure-test a plan or design until the important decisions are explicit. Keep the interaction simple: ask one high-leverage question, give the recommended answer, wait for the user's response, then continue from the new state.
+Use this skill to pressure-test a plan or design until the important decisions are explicit. Keep the interaction simple: ask one high-leverage question, lay out the realistic options with a recommendation, wait for the user's response, then continue from the new state.
 
 ## Determine Mode
 
@@ -20,8 +20,10 @@ Use the user's current request to choose the mode.
 ## Operating Rules
 
 - In normal mode, ask exactly one question at a time. In batch mode, ask one batch 2-5 questions at a time.
-- Include your recommended answer with each question.
-- Explain briefly why that answer is your recommendation and what decision it unlocks.
+- Give each question a decision table covering every option that could reasonably win, including ones the user has not mentioned and the simplest or "do nothing" choice when viable. Merge near-duplicates and leave out strawmen; if only one option is viable, say what rules out the alternatives instead of padding the table.
+- Make pros and cons specific to this project. Give the recommended option's real downsides and the alternatives' real strengths, so the user can disagree on an informed basis.
+- Recommend exactly one option. Explain briefly why it wins here, what decision it unlocks, and what would make a different option the better choice.
+- Accept an option letter, a mix of options, or an answer outside the table.
 - Prefer concrete trade-offs over broad brainstorming.
 - Do not edit source files, implement changes, create commits, or produce a full implementation plan. A local `decisions.md` artifact is permitted at closeout when the grilling result needs to persist and no `plan.md` exists.
 - When the decision tree is resolved, apply the decisions to the next planning step instead of merely repeating them in chat.
@@ -41,13 +43,20 @@ _Any confirmation or recap of the decisions from the questions before._
 ## Current Question
 Here is where you should put the question within plain text.
 
-**Suggested answer:**
-> This is where you should put the suggested answer to your proposed question.
+| Option | Pros | Cons |
+| --- | --- | --- |
+| **A. Option name (recommended)** | What it gains here | What it costs here |
+| B. Option name | What it gains here | What it costs here |
+| C. Option name | What it gains here | What it costs here |
 
-**Why:** Here is the reasoning behind the suggested answer.
+**Recommendation:** A, with the reasoning behind it and what it unlocks.
+
+**Choose differently if:** The condition that would make B or C the better choice.
 ```
 
-In batch mode, repeat the format block for each question under numbered headings (`## Question 1 of 4`, `## Question 2 of 4`, and so on). Give each question its own suggested answer, and note briefly if two suggested answers in the same batch conflict.
+List the recommended option first and bold only that row's option name. Keep cells to short phrases, and define any term the user may not know.
+
+In batch mode, repeat the format block for each question under numbered headings (`## Question 1 of 4`, `## Question 2 of 4`, and so on). Give each question its own table and recommendation, and note briefly if two recommendations in the same batch conflict.
 
 Each question in a batch must be independently answerable with no dependencies on other questions in the same batch. A question that hinges on an earlier answer may be included only as a self-contained conditional, such as "if X is chosen, should Y? If not, then does that mean Z?" 
 
@@ -56,7 +65,7 @@ Each question in a batch must be independently answerable with no dependencies o
 1. Build a mental map of the decision tree: goal, users, constraints, data model, interfaces, risks, failure modes, rollout, tests, and maintenance burden.
 2. Pick the unresolved question that most affects downstream choices.
 3. Ask it in a narrow form so the user can answer directly.
-4. Provide a recommended answer and a short reason.
+4. Lay out the decision table and recommend one option.
 5. After the user answers, update the decision tree and ask the next highest-leverage question.
 
 In batch mode, after the user answers a round, open with a single italicized recap line of the decisions just confirmed, then present the next batch under the numbered question headings. Omit the recap if nothing was confirmed.
